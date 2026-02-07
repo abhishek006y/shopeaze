@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Admin Dashboard</title>
+<style>
+body{font-family:Inter;background:#f5f6fa;margin:0}
+.container{max-width:1100px;margin:40px auto;padding:20px}
+.card{
+  background:#fff;
+  padding:20px;
+  border-radius:16px;
+  margin-bottom:30px;
+}
+input,select,button{
+  padding:10px;
+  margin-top:10px;
+  width:100%;
+}
+button{
+  background:#4f46e5;
+  color:#fff;
+  border:none;
+  border-radius:20px;
+}
+.order{
+  border:1px solid #eee;
+  padding:15px;
+  border-radius:12px;
+  margin-bottom:15px;
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+
+<h2>🧑‍💼 Admin Dashboard</h2>
+
+<!-- ADD PRODUCT -->
+<div class="card">
+<h3>➕ Add Product</h3>
+<input id="pname" placeholder="Product Name">
+<input id="pprice" placeholder="Price">
+<input id="pimg" placeholder="Image URL">
+<button onclick="addProduct()">Add Product</button>
+</div>
+
+<!-- ORDERS -->
+<div class="card">
+<h3>📦 Orders</h3>
+<div id="orders"></div>
+</div>
+
+<button onclick="logout()">Logout</button>
+
+</div>
+
+<script>
+// AUTH CHECK
+if(localStorage.getItem("adminLoggedIn")!=="true"){
+  window.location.href="admin-login.html";
+}
+
+/* ===== ADD PRODUCT ===== */
+function addProduct(){
+  let products = JSON.parse(localStorage.getItem("products")) || [];
+
+  products.push({
+    id: Date.now(),
+    name: pname.value,
+    price: pprice.value,
+    image: pimg.value
+  });
+
+  localStorage.setItem("products",JSON.stringify(products));
+  alert("Product Added");
+}
+
+/* ===== LOAD ORDERS ===== */
+const ordersDiv = document.getElementById("orders");
+let orders = JSON.parse(localStorage.getItem("orders")) || [];
+
+if(orders.length===0){
+  ordersDiv.innerHTML="No orders yet";
+}else{
+  orders.forEach((o,index)=>{
+    ordersDiv.innerHTML += `
+      <div class="order">
+        <b>Order ID:</b> ${o.orderId}<br>
+        <b>Total:</b> ₹${o.total}<br>
+        <b>Status:</b>
+        <select onchange="updateStatus(${index},this.value)">
+          <option ${o.status==="Placed"?"selected":""}>Placed</option>
+          <option ${o.status==="Shipped"?"selected":""}>Shipped</option>
+          <option ${o.status==="Delivered"?"selected":""}>Delivered</option>
+        </select>
+      </div>
+    `;
+  });
+}
+
+/* ===== UPDATE STATUS ===== */
+function updateStatus(index,status){
+  orders[index].status = status;
+  localStorage.setItem("orders",JSON.stringify(orders));
+  alert("Order status updated");
+}
+
+/* ===== LOGOUT ===== */
+function logout(){
+  localStorage.removeItem("adminLoggedIn");
+  window.location.href="admin-login.html";
+}
+</script>
+
+</body>
+</html>

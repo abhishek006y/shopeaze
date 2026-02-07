@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Admin Dashboard</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+body{
+  font-family: Inter, sans-serif;
+  background:#f5f6fa;
+  margin:0;
+}
+.header{
+  background:#1f2937;
+  color:#fff;
+  padding:15px 20px;
+  display:flex;
+  justify-content:space-between;
+}
+.container{
+  padding:30px;
+}
+.card{
+  background:#fff;
+  padding:20px;
+  border-radius:16px;
+  margin-bottom:20px;
+  box-shadow:0 4px 10px rgba(0,0,0,.08);
+}
+a{
+  text-decoration:none;
+  color:#4f46e5;
+  font-weight:600;
+}
+button{
+  background:red;
+  color:#fff;
+  border:none;
+  padding:8px 14px;
+  border-radius:12px;
+  cursor:pointer;
+}
+</style>
+</head>
+
+<body>
+
+<script>
+if(localStorage.getItem("adminLoggedIn")!=="true"){
+  window.location.href="admin-login.html";
+}
+</script>
+
+<div class="header">
+  <h3>🧑‍💼 Admin Panel</h3>
+  <button onclick="logout()">Logout</button>
+</div>
+
+<div class="container">
+  <div class="card">
+    <h3>📦 Product Management</h3>
+    <a href="admin-products.html">Add / View Products</a>
+  </div>
+
+  <div class="card">
+    <h3>🛒 Order Management</h3>
+    <a href="admin-orders.html">View Orders & Update Status</a>
+  </div>
+</div>
+
+<script>
+function logout(){
+  localStorage.removeItem("adminLoggedIn");
+  window.location.href="admin-login.html";
+}
+</script>
+
+</body>
+</html>
